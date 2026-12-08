@@ -1,5 +1,6 @@
 [env]
 SHELL = "/run/current-system/sw/bin/fish"
+USER = "matteo"
 
 [terminal.shell]
 program = "/run/current-system/sw/bin/fish"
