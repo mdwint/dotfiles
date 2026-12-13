@@ -21,6 +21,7 @@ let
     ripgrep
     rustup
     tmux
+    tree-sitter
     uv
     xxd
     zig
