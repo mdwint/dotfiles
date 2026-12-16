@@ -33,6 +33,8 @@
   services.tailscale = {
     enable = true;
     permitCertUid = "caddy";
+    useRoutingFeatures = "server";
+    extraSetFlags = [ "--advertise-exit-node" ];
   };
 
   services.syncthing = {
