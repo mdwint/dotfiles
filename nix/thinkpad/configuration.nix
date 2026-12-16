@@ -4,6 +4,7 @@
     ./hardware-configuration.nix
     ../shared/system/base.nix
     ../shared/system/user.nix
+    ../shared/system/syncthing.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
@@ -50,15 +51,9 @@
   };
 
   services.syncthing = {
-    enable = true;
-    openDefaultPorts = true;
     user = "matteo";
     dataDir = "/home/matteo";
     configDir = "/home/matteo/.config/syncthing";
-    overrideDevices = false;
-    overrideFolders = false;
-    guiPasswordFile = "/etc/syncthing-gui-password";
-    settings.gui.user = "matteo";
   };
 
   programs.firefox.enable = true;
@@ -75,6 +70,7 @@
   };
 
   # services.openssh.enable = true;
+  age.identityPaths = [ "/home/matteo/.ssh/id_ed25519" ];
 
   programs.kdeconnect.enable = true;
 

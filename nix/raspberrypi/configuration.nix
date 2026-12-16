@@ -4,6 +4,7 @@
     ./hardware-configuration.nix
     ../shared/system/base.nix
     ../shared/system/user.nix
+    ../shared/system/syncthing.nix
   ];
 
   boot.initrd.availableKernelModules = [ "usb_storage" ];
@@ -35,13 +36,7 @@
   };
 
   services.syncthing = {
-    enable = true;
-    openDefaultPorts = true;
     dataDir = "/mnt/blue/syncthing";
-    overrideDevices = false;
-    overrideFolders = false;
-    guiPasswordFile = "/etc/syncthing-gui-password";
-    settings.gui.user = "matteo";
   };
 
   services.caddy = {

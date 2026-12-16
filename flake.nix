@@ -13,9 +13,14 @@
       url = "github:nix-darwin/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    agenix = {
+      url = "github:ryantm/agenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, home-manager, nix-darwin, ... }:
+  outputs = { nixpkgs, home-manager, nix-darwin, agenix, ... }:
     let
       homeConfig = homeFile: {
         home-manager.backupFileExtension = "hm-bak";
@@ -30,6 +35,7 @@
           system = "x86_64-linux";
           modules = [
             ./nix/thinkpad/configuration.nix
+            agenix.nixosModules.default
             home-manager.nixosModules.home-manager (homeConfig ./nix/thinkpad/home.nix)
           ];
         };
@@ -38,6 +44,7 @@
           system = "aarch64-linux";
           modules = [
             ./nix/raspberrypi/configuration.nix
+            agenix.nixosModules.default
             home-manager.nixosModules.home-manager (homeConfig ./nix/raspberrypi/home.nix)
           ];
         };
@@ -46,6 +53,7 @@
           system = "x86_64-linux";
           modules = [
             ./nix/mini/configuration.nix
+            agenix.nixosModules.default
             home-manager.nixosModules.home-manager (homeConfig ./nix/mini/home.nix)
           ];
         };

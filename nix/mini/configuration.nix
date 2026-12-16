@@ -1,9 +1,10 @@
-{ pkgs, ... }:
+{ pkgs, config, ... }:
 {
   imports = [
     ./hardware-configuration.nix
     ../shared/system/base.nix
     ../shared/system/user.nix
+    ../shared/system/syncthing.nix
   ];
 
   boot.loader.grub = {
@@ -34,6 +35,8 @@
     ZED_SCRUB_AFTER_RESILVER = true;
   };
 
+  age.secrets.msmtp-password.file = ../secrets/msmtp-password.age;
+
   programs.msmtp = {
     enable = true;
     defaults = {
@@ -46,7 +49,7 @@
       port = 465;
       user = "matteo@mailfence.com";
       from = "matteo@mailfence.com";
-      passwordeval = "cat /etc/msmtp-password";
+      passwordeval = "cat ${config.age.secrets.msmtp-password.path}";
     };
   };
 
@@ -58,13 +61,7 @@
   };
 
   services.syncthing = {
-    enable = true;
-    openDefaultPorts = true;
     dataDir = "/srv/media/syncthing";
-    overrideDevices = false;
-    overrideFolders = false;
-    guiPasswordFile = "/etc/syncthing-gui-password";
-    settings.gui.user = "matteo";
   };
   users.users.syncthing.homeMode = "750";
 
@@ -86,13 +83,15 @@
   services.jellyfin.enable = true;
   users.users.jellyfin.extraGroups = [ "render" "video" "syncthing" ];
 
+  age.secrets.miniflux-admin-credentials.file = ../secrets/miniflux-admin-credentials.age;
+
   services.miniflux = {
     enable = true;
     config = {
       LISTEN_ADDR = "localhost:8027";
       BASE_URL = "https://rss.home";
     };
-    adminCredentialsFile = "/etc/miniflux-admin-credentials";
+    adminCredentialsFile = config.age.secrets.miniflux-admin-credentials.path;
   };
 
   services.caddy = {
