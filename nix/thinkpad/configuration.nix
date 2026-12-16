@@ -26,6 +26,9 @@
     variant = "";
   };
 
+  services.fprintd.enable = true;
+  services.fwupd.enable = true;
+
   services.printing.enable = true;
 
   hardware.bluetooth.enable = true;
