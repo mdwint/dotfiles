@@ -27,6 +27,28 @@
   fileSystems."/srv/red".options  = [ "noatime" "nofail" "x-systemd.device-timeout=10" ];
 
   services.zfs.autoScrub.enable = true;
+  services.zfs.zed.settings = {
+    ZED_EMAIL_ADDR = [ "matteo@mailfence.com" ];
+    ZED_NOTIFY_VERBOSE = true;
+    ZED_NOTIFY_INTERVAL_SECS = 3600;
+    ZED_SCRUB_AFTER_RESILVER = true;
+  };
+
+  programs.msmtp = {
+    enable = true;
+    defaults = {
+      auth = true;
+      tls = true;
+      tls_starttls = false;
+    };
+    accounts.default = {
+      host = "smtp.mailfence.com";
+      port = 465;
+      user = "matteo@mailfence.com";
+      from = "matteo@mailfence.com";
+      passwordeval = "cat /etc/msmtp-password";
+    };
+  };
 
   services.openssh.enable = true;
 
