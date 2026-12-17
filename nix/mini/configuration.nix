@@ -76,8 +76,9 @@
 
   hardware.graphics = {
     enable = true;
-    extraPackages = [ pkgs.intel-media-driver ];
+    extraPackages = [ pkgs.intel-media-driver pkgs.intel-compute-runtime-legacy1 ];
   };
+  boot.kernelParams = [ "i915.enable_guc=2" ];
   environment.systemPackages = [ pkgs.libva-utils ];
 
   services.jellyfin.enable = true;
