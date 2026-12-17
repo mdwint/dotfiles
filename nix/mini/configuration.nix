@@ -84,6 +84,16 @@
   services.jellyfin.enable = true;
   users.users.jellyfin.extraGroups = [ "render" "video" "syncthing" ];
 
+  services.navidrome = {
+    enable = true;
+    settings = {
+      Address = "127.0.0.1";
+      Port = 4533;
+      MusicFolder = "/srv/media/syncthing/Music";
+    };
+  };
+  users.users.navidrome.extraGroups = [ "syncthing" ];
+
   age.secrets.miniflux-admin-credentials.file = ../secrets/miniflux-admin-credentials.age;
 
   services.miniflux = {
@@ -111,6 +121,11 @@
     '';
     virtualHosts."stream.mini.home".extraConfig = ''
       reverse_proxy http://127.0.0.1:8096
+      bind 100.69.195.97
+      tls internal
+    '';
+    virtualHosts."music.mini.home".extraConfig = ''
+      reverse_proxy http://127.0.0.1:4533
       bind 100.69.195.97
       tls internal
     '';
